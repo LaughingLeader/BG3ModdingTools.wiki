@@ -1,6 +1,4 @@
 <!-- omit in toc -->
-# Lua Scripting Setup  
-<!-- omit in toc -->
 ## Table of Contents  
 - [Prerequisites](#prerequisites)
 	- [VSCode Setup](#vscode-setup)
