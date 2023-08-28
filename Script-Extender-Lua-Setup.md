@@ -199,10 +199,9 @@ From here, these scripts can load other scripts with `Ext.Require`. The path to 
 Mods\ModFolder\ScriptExtender\Lua\BootstrapClient.lua
 Mods\ModFolder\ScriptExtender\Lua\BootstrapServer.lua
 
-Mods\ModFolder\ScriptExtender\Lua\Client\Tooltips.lua
 Mods\ModFolder\ScriptExtender\Lua\Server\SkillMechanics.lua
 ```
-BootstrapServer would load `SkillMechanics.lua` with `Ext.Require("Server/SkillMechanics.lua")`, and BootstrapClient would load `Tooltips.lua` with `Ext.Require("Client/Tooltips.lua")`. Script loading only needs to happen once.
+BootstrapServer would load `SkillMechanics.lua` with `Ext.Require("Server/SkillMechanics.lua")`. Script loading only needs to happen once.
 
 ## Tips  
 
