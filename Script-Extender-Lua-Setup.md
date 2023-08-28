@@ -1,14 +1,14 @@
 <!-- omit in toc -->
 ## Table of Contents  
 - [Prerequisites](#prerequisites)
-	- [VSCode Setup](#vscode-setup)
-		- [Workspace Setup](#workspace-setup)
-			- [Lua.workspace.library](#luaworkspacelibrary)
-			- [Other Settings](#other-settings)
 	- [Script Extender Setup](#script-extender-setup)
 		- [Updater](#updater)
 		- [Config.json](#configjson)
-		- [ScriptExtenderSettings.json](#osirisextendersettingsjson)
+		- [ScriptExtenderSettings.json](#scriptextendersettingsjson)
+	- [Visual Studio Code Setup](#visual-studio-code-setup)
+		- [Workspace Setup](#workspace-setup)
+			- [Lua.workspace.library](#luaworkspacelibrary)
+			- [Other Settings](#other-settings)
 - [Scripting Setup](#scripting-setup)
 	- [References](#references)
 	- [Bootstrap Scripts](#bootstrap-scripts)
@@ -20,76 +20,6 @@ This tutorial assumes you already have a mod project created / working in-game.
 
 I recommend setting up the mod as loose folders in the data folder (`Data\Mods\ModFolder`, `Data\Public\ModFolder` etc), so when you change scripts and reload them via the `reset` command, you can see these changes immediately, rather than having to create another pak and restart the game.
 
-### VSCode Setup  
-
-Visual Studio Code is the preferred editor for Divinity scripting. Install the following:
-
-* [VSCode Download](https://code.visualstudio.com/download) or [VSCodium](https://github.com/VSCodium/vscodium/releases)  
-* [Lua Extension](https://marketplace.visualstudio.com/items?itemName=sumneko.lua)  
-
-#### Workspace Setup  
-
-Create a new text file somewhere appropriate (wherever you want to store your workspace files outside of your mod folders, such as `C:\Modding\BG3\Workspaces`), then rename it to `MyModName.code-workspace`, replacing MyModName with whatever your mod's name is.
-
-Edit it with your preferred text editor (Notepad, Notepad++, etc. VSCode may try and open it as a workspace) and enter the following:
-
-```json
-{
-	"folders": [
-		{
-			"path": "C:\\Games\\Steam\\steamapps\\common\\Baldur's Gate 3\\Data\\Mods\\ModFolder",
-			"name": "Mods"
-		},
-		{
-			"path": "C:\\Games\\Steam\\steamapps\\common\\Baldur's Gate 3\\Data\\Public\\ModFolder",
-			"name": "Public"
-		},
-		{
-			"path": "C:\\Modding\\BG3\\ReferenceScripts",
-			"name": "ReferenceScripts"
-		}
-	],
-	"settings": {
-		"search.exclude": {
-			"**/*.raw": true,
-			"**/Story/*.div": true,
-			"**/*.osi": true,
-			"**/*.dat": true
-		},
-		"Lua.workspace.library": [
-			"C:\\Modding\\BG3\\ReferenceScripts"
-		],
-		"Lua.diagnostics.libraryFiles": "Disable",
-		"Lua.diagnostics.workspaceRate": 25,
-		"Lua.diagnostics.workspaceDelay": 5000,
-		"Lua.workspace.preloadFileSize": 10000,
-		"Lua.diagnostics.globals": [
-			"Osi",
-			"Ext"
-		]
-	}
-}
-```
-
-This is a basic workspace file that includes two folders - Your mod's Mods\ and Public\ folders. Be sure to replace the path values with the actual path to your mod's folders, replacing `\` with `\\`. 
-
-The last folder, "ReferenceScripts", should be a folder you create external to your actual mod. We'll use that folder to store lua reference scripts, such as [Osi.lua](https://github.com/LaughingLeader/BG3ModdingTools/blob/master/generated/Osi.lua). Including this folder in the workspace is mainly to make checking references easier, as this isn't required to make auto-completion work.
-
-**The ReferenceScripts folder must be included in the `Lua.workspace.library` setting, so the global variables in the Osi automatically show up in every lua environment.** Without this setting, you will get warnings of an "undefined global" when trying to use the Ext table, and you won't have auto-completion.
-
-##### Lua.workspace.library
-
-Each individual folder in a workspace is treated as its own isolated lua environment. The `Lua.workspace.library` setting is what allows Lua globals, from the included folders, to show up these isolated environments. Therefore, if you want a mod or the extender's globals to show up when working on a mod, folders need to be added to `Lua.workspace.library`, as adding a folder to the workspace itself won't work for this purpose.
-
-##### Other Settings
-
-The `search.exclude` setting lets us ignore the various osi compilation files from searching, so if you look for an Osiris function, it should either show your code or story_header.div.
-
-The `Lua.diagnostics.workspaceRate` and `Lua.diagnostics.workspaceDelay` settings reduce the extension's CPU usage, for better overall performance, though this can be tweaked or removed as desired.
-
-`Lua.workspace.preloadFileSize` is needed if your references folder includes the various definitions for Osiris functions as well (all usable in lua).
-
-`Lua.diagnostics.globals` is an array of variables to consider as global, even without definition from a script. Including "Osi" here allows you to use it without being warned of an "Undefined global", even if you choose to not include the annotations for the Osi table.
 
 ### Script Extender Setup  
 
@@ -159,6 +89,77 @@ These are some basic settings that will allow better development with the extend
 | LogFailedCompile | Enables logging for the Osiris compiler when compiling fails (may be redundant if LogCompile is enabled). |
 | LogRuntime | Enables logging for the console window / lua scripting. |
 | LogDirectory | For changing the directory logs are stored in. Make sure to escape `\` in json (`\\`). |
+
+### Visual Studio Code Setup  
+
+Visual Studio Code is the preferred editor for Divinity scripting. Install the following:
+
+* [VSCode Download](https://code.visualstudio.com/download) or [VSCodium](https://github.com/VSCodium/vscodium/releases)  
+* [Lua Extension](https://marketplace.visualstudio.com/items?itemName=sumneko.lua)  
+
+#### Workspace Setup  
+
+Create a new text file somewhere appropriate (wherever you want to store your workspace files outside of your mod folders, such as `C:\Modding\BG3\Workspaces`), then rename it to `MyModName.code-workspace`, replacing MyModName with whatever your mod's name is.
+
+Edit it with your preferred text editor (Notepad, Notepad++, etc. VSCode may try and open it as a workspace) and enter the following:
+
+```json
+{
+	"folders": [
+		{
+			"path": "C:\\Games\\Steam\\steamapps\\common\\Baldur's Gate 3\\Data\\Mods\\ModFolder",
+			"name": "Mods"
+		},
+		{
+			"path": "C:\\Games\\Steam\\steamapps\\common\\Baldur's Gate 3\\Data\\Public\\ModFolder",
+			"name": "Public"
+		},
+		{
+			"path": "C:\\Modding\\BG3\\ReferenceScripts",
+			"name": "ReferenceScripts"
+		}
+	],
+	"settings": {
+		"search.exclude": {
+			"**/*.raw": true,
+			"**/Story/*.div": true,
+			"**/*.osi": true,
+			"**/*.dat": true
+		},
+		"Lua.workspace.library": [
+			"C:\\Modding\\BG3\\ReferenceScripts"
+		],
+		"Lua.diagnostics.libraryFiles": "Disable",
+		"Lua.diagnostics.workspaceRate": 25,
+		"Lua.diagnostics.workspaceDelay": 5000,
+		"Lua.workspace.preloadFileSize": 10000,
+		"Lua.diagnostics.globals": [
+			"Osi",
+			"Ext"
+		]
+	}
+}
+```
+
+This is a basic workspace file that includes two folders - Your mod's Mods\ and Public\ folders. Be sure to replace the path values with the actual path to your mod's folders, replacing `\` with `\\`. 
+
+The last folder, "ReferenceScripts", should be a folder you create external to your actual mod. We'll use that folder to store lua reference scripts, such as [Osi.lua](https://github.com/LaughingLeader/BG3ModdingTools/blob/master/generated/Osi.lua). Including this folder in the workspace is mainly to make checking references easier, as this isn't required to make auto-completion work.
+
+**The ReferenceScripts folder must be included in the `Lua.workspace.library` setting, so the global variables in the Osi automatically show up in every lua environment.** Without this setting, you will get warnings of an "undefined global" when trying to use the Ext table, and you won't have auto-completion.
+
+##### Lua.workspace.library
+
+Each individual folder in a workspace is treated as its own isolated lua environment. The `Lua.workspace.library` setting is what allows Lua globals, from the included folders, to show up these isolated environments. Therefore, if you want a mod or the extender's globals to show up when working on a mod, folders need to be added to `Lua.workspace.library`, as adding a folder to the workspace itself won't work for this purpose.
+
+##### Other Settings
+
+The `search.exclude` setting lets us ignore the various osi compilation files from searching, so if you look for an Osiris function, it should either show your code or story_header.div.
+
+The `Lua.diagnostics.workspaceRate` and `Lua.diagnostics.workspaceDelay` settings reduce the extension's CPU usage, for better overall performance, though this can be tweaked or removed as desired.
+
+`Lua.workspace.preloadFileSize` is needed if your references folder includes the various definitions for Osiris functions as well (all usable in lua).
+
+`Lua.diagnostics.globals` is an array of variables to consider as global, even without definition from a script. Including "Osi" here allows you to use it without being warned of an "Undefined global", even if you choose to not include the annotations for the Osi table.
 
 ## Scripting Setup  
 
