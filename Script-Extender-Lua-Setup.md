@@ -102,9 +102,9 @@ Grab the [latest Script Extender Updater](https://github.com/Norbyte/bg3se/relea
 
 This file tells the script extender which features to enable for your mod project. You can either create the file manually, or grab the [sample](https://github.com/Norbyte/bg3se/blob/main/SampleMod/Mods/ExtenderSampleMod/ScriptExtender/Config.json).
 
-The file sits in your mod's Mods\ folder, like so:
+The file should be located here:
 ```
-Baldur's Gate 3\Data\Mods\ModFolder\ScriptExtender\Config.json
+Mods\ModFolder\ScriptExtender\Config.json
 ```
 What we want to enable lua scripting are the following settings:
 ```json
