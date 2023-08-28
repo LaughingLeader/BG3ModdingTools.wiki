@@ -104,7 +104,7 @@ This file tells the script extender which features to enable for your mod projec
 
 The file sits in your mod's Mods\ folder, like so:
 ```
-Baldur's Gate 3\Data\Mods\ModFolder\Config.json
+Baldur's Gate 3\Data\Mods\ModFolder\ScriptExtender\Config.json
 ```
 What we want to enable lua scripting are the following settings:
 ```json
