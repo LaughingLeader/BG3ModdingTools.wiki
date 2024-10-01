@@ -39,7 +39,7 @@ Mods\ModFolder\ScriptExtender\Config.json
 What we want to enable lua scripting are the following settings:
 ```json
 {
-	"RequiredExtensionVersion": 5,
+	"RequiredExtensionVersion": 20,
 	"ModTable": "REPLACE_ME_WITH_YOUR_MOD_ID",
 	"FeatureFlags": ["Lua"]
 }
