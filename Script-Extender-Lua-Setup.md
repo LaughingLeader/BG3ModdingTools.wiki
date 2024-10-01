@@ -170,7 +170,9 @@ Finally with our workspace and the script extender all set up, we can begin to s
 First grab copies of the various extender scripts here, and place them in a folder external to your mod (such as `C\\Modding\BG3\\ExtenderScripts`). We don't want to include these in our mod, just use them in vscode for referencing and auto-completion.
 
 * [Osi.lua](https://github.com/LaughingLeader/BG3ModdingTools/blob/master/generated/Osi.lua)  
-This is an auto-generated lua file that provides annotations for all the Osiris functions (`Osi.ApplyStatus` etc).
+This is a generated lua file that provides annotations for all the Osiris functions (`Osi.ApplyStatus` etc).
+* [ExtIdeHelpers.lua](https://github.com/Norbyte/bg3se/blob/main/BG3Extender/IdeHelpers/ExtIdeHelpers.lua)
+This is a generated lua file for the Script Extender itself, that contains the various functions in `Ext`, and all the related types.
 
 ### Bootstrap Scripts
 
