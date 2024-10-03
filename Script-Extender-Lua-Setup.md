@@ -39,7 +39,7 @@ Mods\ModFolder\ScriptExtender\Config.json
 What we want to enable lua scripting are the following settings:
 ```json
 {
-	"RequiredExtensionVersion": 20,
+	"RequiredVersion": 20,
 	"ModTable": "REPLACE_ME_WITH_YOUR_MOD_ID",
 	"FeatureFlags": ["Lua"]
 }
@@ -49,7 +49,7 @@ What we want to enable lua scripting are the following settings:
 With this file set, the extender will enable lua scripting for your mod, and look for the related bootstrap scripts to load.
 | Property | Description |
 | ----------- | ----------- |
-| RequiredExtensionVersion | This is the required extender version, and is used to enable some additional features, so generally this is always the latest. |
+| RequiredVersion | This is the required extender version, and is used to enable some additional features, so generally this is always the latest. |
 | ModTable | The table key name used for your mod's scripting environment. Must be unique, and can be accessed in scripting within the global Mods table (Mods.LeaderLib for instance). |
 | FeatureFlags | An array of specific flags to enable for the mod. |
 
