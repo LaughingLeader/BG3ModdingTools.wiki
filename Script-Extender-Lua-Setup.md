@@ -18,7 +18,7 @@
 
 ## Additional Documentation  
 
-* [Script Extender API](https://github.com/Norbyte/bg3se/blob/main/Docs/API.md)
+* [Script Extender API](https://github.com/Norbyte/bg3se/blob/main/Docs/API.md)  
 This is the Script Extender API reference file you can include in your external references, for auto-completion.
 * [mod.io BG3 Guides](https://mod.io/g/baldursgate3/)
 
