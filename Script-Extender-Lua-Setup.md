@@ -1,5 +1,6 @@
 <!-- omit in toc -->
 ## Table of Contents  
+- [Additional Documentation](#additional-documentation)
 - [Prerequisites](#prerequisites)
 	- [Script Extender Setup](#script-extender-setup)
 		- [Updater](#updater)
@@ -14,6 +15,13 @@
 	- [Bootstrap Scripts](#bootstrap-scripts)
 - [Tips](#tips)
 	- [Resetting Scripts](#resetting-scripts)
+
+## Additional Documentation  
+
+* [Script Extender API](https://github.com/Norbyte/bg3se/blob/main/Docs/API.md)
+This is the Script Extender API reference file you can include in your external references, for auto-completion.
+* [mod.io BG3 Guides](https://mod.io/g/baldursgate3/)
+
 ## Prerequisites  
 
 This tutorial assumes you already have a mod project created / working in-game.  
