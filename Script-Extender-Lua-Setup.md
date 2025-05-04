@@ -20,6 +20,7 @@ This tutorial assumes you already have a mod project created / working in-game.
 
 I recommend setting up the mod as loose folders in the data folder (`Data\Mods\ModFolder`, `Data\Public\ModFolder` etc), so when you change scripts and reload them via the `reset` command, you can see these changes immediately, rather than having to create another pak and restart the game.
 
+This can be automated with the BG3 Toolkit (open it, make a new mod, and the folder structure will be created).
 
 ### Script Extender Setup  
 
